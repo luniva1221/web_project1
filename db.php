@@ -1,6 +1,5 @@
 <?php
 
-
 $servername = 'localhost';
 $username = 'root';
 $password = ''; // XAMPP default (if you set a password, put it here)

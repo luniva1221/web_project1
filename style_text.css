@@ -251,3 +251,9 @@ body {
 .chat-input button:hover{
     background: #5190cc;
 }
+.topbar div {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+

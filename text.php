@@ -25,7 +25,7 @@ $selectedUser = isset($_GET['user']) ? mysqli_real_escape_string($conn, $_GET['u
 
     <!-- TOP BAR -->
     <div class="topbar">
-        <div>Welcome, <?php echo ucfirst($username); ?></div>
+        <div>Welcome,<span class="username"> <?php echo ucfirst($username); ?></span></div>
         <a href="logout.php" class="logout">Logout</a>
     </div>
 
@@ -111,7 +111,8 @@ $selectedUser = isset($_GET['user']) ? mysqli_real_escape_string($conn, $_GET['u
                
             <label for="image" class="camera-btn">🖼️</label>
 
-            <input type="file" id="image" accept="image/*" hidden>
+         <input type="file" id="image" name="image" accept="image/*" hidden>
+
             
                 <input type="text" id="message" placeholder="Type a message...">
               
@@ -154,36 +155,38 @@ function markAsRead() {
 
 $('#send').on('click', function () {
 
-let messageText = $('#message').val().trim(); // remove spaces
-let imageFile = $('#image')[0].files[0];
+    let messageText = $('#message').val().trim();
+    let imageInput = document.getElementById('image');
+    let imageFile = imageInput.files[0];
 
-// Prevent sending if message is empty AND no image is selected
-if (messageText === "" && !imageFile) {
-    return; // just stop here
-}
-
-let formData = new FormData();
-formData.append('sender', $('#sender').val());
-formData.append('receiver', $('#receiver').val());
-formData.append('message', messageText);
-
-if (imageFile) {
-    formData.append('image', imageFile);
-}
-
-$.ajax({
-    url: 'submit.php',
-    type: 'POST',
-    data: formData,
-    contentType: false,
-    processData: false,
-    success: function () {
-        $('#message').val('');
-        $('#image').val('');
-        fetchMessages();
+    // Do not send empty message & empty image
+    if (messageText === "" && !imageFile) {
+        return;
     }
+
+    let formData = new FormData();
+    formData.append('sender', $('#sender').val());
+    formData.append('receiver', $('#receiver').val());
+    formData.append('message', messageText);
+
+    if (imageFile) {
+        formData.append('image', imageFile);
+    }
+
+    $.ajax({
+        url: 'submit.php',
+        type: 'POST',
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: function () {
+            $('#message').val('');
+            $('#image').val('');
+            fetchMessages();
+        }
+    });
 });
-});
+
 
 
 // auto refresh

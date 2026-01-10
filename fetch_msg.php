@@ -40,7 +40,7 @@ while ($row = $result->fetch_assoc()) {
     }
     
     if (!empty($row['image'])) {
-        echo "<img src='{$row['image']}' class='chat-image'>";
+        echo "<img src='".htmlspecialchars($row['image'])."' class='chat-image'>";
     }
     
     echo '</div>';
